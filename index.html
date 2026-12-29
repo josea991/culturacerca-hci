@@ -1,1 +1,127 @@
-(contenido completo del index.html generado)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CulturaCerca · Prototipo HCI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="top-nav" aria-label="Navegación principal (escritorio)">
+    <span class="brand">CulturaCerca</span>
+    <nav>
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#buscar" data-nav="buscar">Buscar</a>
+      <a href="#mi-lista" data-nav="mi-lista">Mi lista</a>
+      <a href="#perfil" data-nav="perfil">Perfil</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumbs" id="migas" aria-label="Migas de pan"></nav>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- 1 · Inicio / listado -->
+    <section id="vista-inicio" class="vista" aria-labelledby="t-inicio">
+      <h1 id="t-inicio">Cerca de ti</h1>
+      <p class="sub">Eventos culturales en Marbella</p>
+
+      <label for="buscador" class="label">Buscar</label>
+      <input id="buscador" class="campo" type="search" placeholder="Concierto, teatro, exposición…">
+
+      <div class="chips" role="group" aria-label="Filtros rápidos">
+        <button class="chip chip-primario" type="button" id="abrir-filtros">Filtros</button>
+        <button class="chip" type="button" aria-pressed="false" data-rapido="finde">Este fin de semana</button>
+        <button class="chip" type="button" aria-pressed="false" data-rapido="gratis">Gratis</button>
+      </div>
+
+      <p class="resultados" id="contador" role="status" aria-live="polite"></p>
+      <ul class="lista-eventos" id="lista-eventos"></ul>
+    </section>
+
+    <!-- 2 · Filtros -->
+    <section id="vista-filtros" class="vista" hidden aria-labelledby="t-filtros">
+      <h1 id="t-filtros">Filtros</h1>
+      <form id="form-filtros">
+        <fieldset>
+          <legend class="label">Categoría</legend>
+          <div class="chips" id="chips-categoria"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Fecha</legend>
+          <div class="fila">
+            <div><label class="label" for="desde">Desde</label>
+              <input class="campo" id="desde" type="date" value="2027-01-02"></div>
+            <div><label class="label" for="hasta">Hasta</label>
+              <input class="campo" id="hasta" type="date" value="2027-01-03"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Ubicación</legend>
+          <label class="label" for="ciudad">Ciudad</label>
+          <input class="campo" id="ciudad" type="text" value="Marbella">
+          <label class="label" for="radio">Radio: <output id="radio-val">5</output> km</label>
+          <input id="radio" type="range" min="1" max="20" value="5">
+        </fieldset>
+        <fieldset>
+          <legend class="label">Precio</legend>
+          <div class="chips" id="chips-precio">
+            <button type="button" class="chip" aria-pressed="true" data-precio="todos">Todos</button>
+            <button type="button" class="chip" aria-pressed="false" data-precio="gratis">Gratis</button>
+            <button type="button" class="chip" aria-pressed="false" data-precio="pago">De pago</button>
+          </div>
+        </fieldset>
+        <button class="boton boton-primario" type="submit" id="ver-resultados">Ver resultados</button>
+      </form>
+    </section>
+
+    <!-- 3 · Detalle -->
+    <section id="vista-detalle" class="vista" hidden aria-labelledby="t-detalle">
+      <button class="boton boton-volver" type="button" id="volver">← Volver</button>
+      <div class="imagen imagen-grande" role="img" id="det-imagen"></div>
+      <span class="etiqueta" id="det-cat"></span>
+      <h1 id="t-detalle"></h1>
+      <p id="det-fecha"></p>
+      <p id="det-lugar"></p>
+      <p id="det-desc"></p>
+      <p class="precio" id="det-precio"></p>
+      <div class="acciones">
+        <button class="boton boton-primario" type="button" id="det-guardar" aria-pressed="false">Añadir a mi lista</button>
+        <button class="boton boton-secundario" type="button" id="det-reservar">Reservar entradas (opcional)</button>
+      </div>
+      <p class="aviso" id="det-aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 4 · Mi lista -->
+    <section id="vista-mi-lista" class="vista" hidden aria-labelledby="t-lista">
+      <h1 id="t-lista">Mi lista</h1>
+      <div class="chips" role="group" aria-label="Filtrar mi lista">
+        <button class="chip" type="button" aria-pressed="true" data-lista="proximos">Próximos (<span id="n-prox">0</span>)</button>
+        <button class="chip" type="button" aria-pressed="false" data-lista="pasados">Pasados</button>
+      </div>
+      <ul class="lista-eventos" id="lista-guardados"></ul>
+      <p class="vacio" id="vacio" hidden>Todavía no has guardado ningún evento.</p>
+    </section>
+
+    <section id="vista-buscar" class="vista" hidden aria-labelledby="t-buscar">
+      <h1 id="t-buscar">Buscar</h1>
+      <p>Pantalla no prototipada. Usa el buscador de Inicio.</p>
+    </section>
+    <section id="vista-perfil" class="vista" hidden aria-labelledby="t-perfil">
+      <h1 id="t-perfil">Perfil</h1>
+      <p>Pantalla no prototipada.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal (móvil y tablet)">
+    <a href="#inicio" data-nav="inicio">Inicio</a>
+    <a href="#buscar" data-nav="buscar">Buscar</a>
+    <a href="#mi-lista" data-nav="mi-lista">Mi lista</a>
+    <a href="#perfil" data-nav="perfil">Perfil</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
